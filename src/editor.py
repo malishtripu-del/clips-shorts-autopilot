@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from src.config_loader import yt_dlp_common_args
 from src.models import ClipPlan, RenderedClip, SubtitleCue, VideoCandidate
 
 logger = logging.getLogger("clips_autopilot.editor")
@@ -168,6 +169,7 @@ def download_video_segment(
     dest_dir: Path,
     clip_index: int,
     timeout_sec: int = 180,
+    config: dict[str, Any] | None = None,
 ) -> Path:
     """
     Скачує через yt-dlp + FFmpeg ТІЛЬКИ потрібний фрагмент відео за таймкодами,
@@ -179,7 +181,7 @@ def download_video_segment(
 
     cmd = [
         "yt-dlp",
-        "--no-warnings",
+        *yt_dlp_common_args(config),
         "--download-sections",
         section,
         "--force-keyframes-at-cuts",
@@ -462,6 +464,7 @@ def cut_and_render_clip(
         dest_dir=seg_dir,
         clip_index=clip_index,
         timeout_sec=dl_timeout,
+        config=config,
     )
     return render_vertical_short(
         source_clip_path=raw_segment,

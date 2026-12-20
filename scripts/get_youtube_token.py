@@ -26,8 +26,14 @@ def main() -> int:
     parser.add_argument(
         "--client-secrets",
         type=Path,
-        default=Path("client_secret.json"),
+        default=None,
         help="Шлях до JSON-файлу OAuth Client ID (Desktop app) з Google Cloud Console.",
+    )
+    parser.add_argument(
+        "--client-id",
+        type=str,
+        default="",
+        help="OAuth Client ID (якщо запускаєте без JSON-файлу — Client Secret буде запитано в консолі).",
     )
     parser.add_argument(
         "--port",
@@ -36,14 +42,6 @@ def main() -> int:
         help="Локальний порт для OAuth callback (за замовчуванням 8080).",
     )
     args = parser.parse_args()
-
-    if not args.client_secrets.exists():
-        print(
-            f"❌ Файл не знайдено: {args.client_secrets}\n"
-            "Завантажте Desktop OAuth Client JSON у Google Cloud Console -> APIs & Services -> Credentials.",
-            file=sys.stderr,
-        )
-        return 1
 
     try:
         from google_auth_oauthlib.flow import InstalledAppFlow
@@ -54,10 +52,36 @@ def main() -> int:
         )
         return 1
 
+    if args.client_id:
+        client_id = args.client_id.strip()
+        client_secret = input("🔑 Вставте Client Secret з Google Cloud і натисніть Enter: ").strip()
+        if not client_secret:
+            print("❌ Client Secret не може бути порожнім.", file=sys.stderr)
+            return 1
+        client_config = {
+            "installed": {
+                "client_id": client_id,
+                "client_secret": client_secret,
+                "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+                "token_uri": "https://oauth2.googleapis.com/token",
+                "redirect_uris": ["http://localhost"],
+            }
+        }
+        flow = InstalledAppFlow.from_client_config(client_config, SCOPES)
+    else:
+        secrets_path = args.client_secrets or Path("client_secret.json")
+        if not secrets_path.exists():
+            print(
+                f"❌ Файл не знайдено: {secrets_path}\n"
+                "Завантажте Desktop OAuth Client JSON у Google Cloud Console або запустіть із --client-id <ID>.",
+                file=sys.stderr,
+            )
+            return 1
+        flow = InstalledAppFlow.from_client_secrets_file(str(secrets_path), SCOPES)
+
     print("🔐 Відкривається вікно авторизації Google OAuth 2.0...")
     print("👉 Оберіть саме той Google-акаунт і YouTube-канал (Brand Account), куди потрібно заливати Shorts.\n")
 
-    flow = InstalledAppFlow.from_client_secrets_file(str(args.client_secrets), SCOPES)
     creds = flow.run_local_server(
         port=args.port,
         access_type="offline",

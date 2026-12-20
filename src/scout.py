@@ -9,6 +9,7 @@ from typing import Any
 
 import requests
 
+from src.config_loader import yt_dlp_common_args
 from src.models import ChannelConfig, VideoCandidate
 
 logger = logging.getLogger("clips_autopilot.scout")
@@ -31,8 +32,12 @@ def _parse_upload_date(raw: str | None) -> datetime | None:
         return None
 
 
-def _run_yt_dlp_json_lines(args: list[str], timeout_sec: int) -> list[dict[str, Any]]:
-    cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", *args]
+def _run_yt_dlp_json_lines(
+    args: list[str],
+    timeout_sec: int,
+    config: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    cmd = ["yt-dlp", *yt_dlp_common_args(config), "--ignore-errors", *args]
     try:
         proc = subprocess.run(
             cmd,
@@ -59,6 +64,10 @@ def _run_yt_dlp_json_lines(args: list[str], timeout_sec: int) -> list[dict[str, 
             records.append(json.loads(line))
         except json.JSONDecodeError:
             continue
+
+    if not records and proc.stderr.strip():
+        last_err = proc.stderr.strip().splitlines()[-1][:220]
+        logger.warning("yt-dlp не повернув даних (%s): %s", args[-1], last_err)
     return records
 
 
@@ -81,7 +90,11 @@ def _fetch_channel_rss(channel: ChannelConfig, timeout_sec: int = 20) -> list[Vi
         vid_el = entry.find("yt:videoId", YOUTUBE_RSS_NS)
         title_el = entry.find("atom:title", YOUTUBE_RSS_NS)
         pub_el = entry.find("atom:published", YOUTUBE_RSS_NS)
+        link_el = entry.find("atom:link", YOUTUBE_RSS_NS)
         if vid_el is None or not vid_el.text:
+            continue
+        href = (link_el.attrib.get("href", "") if link_el is not None else "").lower()
+        if "/shorts/" in href:
             continue
         video_id = vid_el.text.strip()
         items.append(
@@ -106,6 +119,7 @@ def _fetch_channel_tab_yt_dlp(
     tab: str,
     limit: int,
     timeout_sec: int,
+    config: dict[str, Any] | None = None,
 ) -> list[VideoCandidate]:
     """Зчитує останні відео або записи стрімів (VOD) через yt-dlp --flat-playlist."""
     tab_url = f"{channel.base_url}/{tab}"
@@ -118,6 +132,7 @@ def _fetch_channel_tab_yt_dlp(
             tab_url,
         ],
         timeout_sec=timeout_sec,
+        config=config,
     )
 
     candidates: list[VideoCandidate] = []
@@ -160,11 +175,13 @@ def _fetch_channel_tab_yt_dlp(
 def _enrich_candidate_metadata(
     candidate: VideoCandidate,
     timeout_sec: int,
+    config: dict[str, Any] | None = None,
 ) -> tuple[VideoCandidate | None, str]:
     """Дотягує точну тривалість, дату публікації та live_status без завантаження відео."""
     records = _run_yt_dlp_json_lines(
         ["--dump-json", "--skip-download", "--no-playlist", candidate.url],
         timeout_sec=timeout_sec,
+        config=config,
     )
     if not records:
         return None, "не вдалося отримати метадані відео"
@@ -224,7 +241,7 @@ def scout_fresh_videos(
                 raw_map[item.video_id] = item
 
         for tab in channel.content_types:
-            for item in _fetch_channel_tab_yt_dlp(channel, tab, scan_limit, scout_timeout):
+            for item in _fetch_channel_tab_yt_dlp(channel, tab, scan_limit, scout_timeout, config):
                 raw_map.setdefault(item.video_id, item)
 
         valid_for_channel: list[VideoCandidate] = []
@@ -247,16 +264,25 @@ def scout_fresh_videos(
                 logger.debug("Пропуск %s: старіше %d днів", video_id, max_age_days)
                 continue
 
-            # Якщо не вистачає дати або тривалості (типово для --flat-playlist) — робимо точковий запит
+            # Якщо не вистачає дати або тривалості (типово для RSS / --flat-playlist) — робимо точковий запит
             if cand.duration_sec is None or cand.published_at is None:
-                if enriched_count >= 5:
+                if enriched_count < 5:
+                    enriched_count += 1
+                    enriched, reason = _enrich_candidate_metadata(cand, scout_timeout, config)
+                    if enriched is not None:
+                        cand = enriched
+                    elif cand.source_method == "rss" and cand.published_at is not None:
+                        # Якщо RSS уже дав свіжу дату, не відкидаємо відео через тимчасове обмеження dump-json
+                        logger.warning(
+                            "Метадані %s не збагачено (%s), але відео свіже з RSS — залишаємо кандидатом.",
+                            video_id,
+                            reason,
+                        )
+                    else:
+                        logger.debug("Пропуск %s: %s", video_id, reason)
+                        continue
+                elif cand.source_method != "rss" or cand.published_at is None:
                     continue
-                enriched_count += 1
-                enriched, reason = _enrich_candidate_metadata(cand, scout_timeout)
-                if enriched is None:
-                    logger.debug("Пропуск %s: %s", video_id, reason)
-                    continue
-                cand = enriched
 
             if cand.duration_sec is not None and not (min_duration <= cand.duration_sec <= max_duration):
                 logger.debug(

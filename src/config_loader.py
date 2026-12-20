@@ -116,3 +116,17 @@ def format_mmss(seconds: float) -> str:
     if hours > 0:
         return f"{hours:02d}:{minutes:02d}:{secs:02d}"
     return f"{minutes:02d}:{secs:02d}"
+
+
+def yt_dlp_common_args(config: dict[str, Any] | None = None) -> list[str]:
+    """Базові аргументи yt-dlp для стабільної роботи на хмарних IP (GitHub Actions)."""
+    yt_cfg = (config or {}).get("yt_dlp", {})
+    clients = str(yt_cfg.get("player_clients", "tv,android_vr,web_safari,web")).strip()
+    args = ["--no-warnings", "--geo-bypass"]
+    if clients:
+        args.extend(["--extractor-args", f"youtube:player_client={clients}"])
+    extra = yt_cfg.get("extra_args") or []
+    for item in extra:
+        if str(item).strip():
+            args.append(str(item).strip())
+    return args

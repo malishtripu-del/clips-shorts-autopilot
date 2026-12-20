@@ -82,5 +82,9 @@
     "audio_cmd_sec": 120,
     "download_clip_sec": 180,
     "ffmpeg_render_sec": 240
+  },
+  "yt_dlp": {
+    "player_clients": "tv,android_vr,web_safari,web",
+    "extra_args": []
   }
 }

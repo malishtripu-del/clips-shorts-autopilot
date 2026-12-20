@@ -144,6 +144,7 @@ def run_pipeline(
             candidate,
             work_dir=work_dir,
             timeout_sec=int(config.get("timeouts", {}).get("subtitles_cmd_sec", 90)),
+            config=config,
         )
         if not cues:
             logger.warning("⏭️ Пропуск %s: субтитри відсутні.", candidate.video_id)

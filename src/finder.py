@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from src.config_loader import format_mmss
+from src.config_loader import format_mmss, yt_dlp_common_args
 from src.models import ClipPlan, SubtitleCue, VideoCandidate
 
 logger = logging.getLogger("clips_autopilot.finder")
@@ -187,6 +187,7 @@ def download_subtitles_only(
     video: VideoCandidate,
     work_dir: Path,
     timeout_sec: int = 90,
+    config: dict[str, Any] | None = None,
 ) -> tuple[list[SubtitleCue], str]:
     """
     Завантажує через yt-dlp ТІЛЬКИ субтитри (без відео), повертає список реплік і код мови.
@@ -203,8 +204,8 @@ def download_subtitles_only(
 
     cmd = [
         "yt-dlp",
+        *yt_dlp_common_args(config),
         "--skip-download",
-        "--no-warnings",
         "--write-sub",
         "--write-auto-sub",
         "--sub-format",
@@ -218,7 +219,7 @@ def download_subtitles_only(
 
     logger.info("📝 Завантаження субтитрів (без відео) для %s...", video.video_id)
     try:
-        subprocess.run(
+        proc = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
@@ -227,6 +228,8 @@ def download_subtitles_only(
             timeout=timeout_sec,
             check=False,
         )
+        if proc.returncode != 0 and proc.stderr.strip():
+            logger.warning("Попередження yt-dlp (субтитри %s): %s", video.video_id, proc.stderr.strip().splitlines()[-1][:220])
     except subprocess.TimeoutExpired:
         logger.warning("Таймаут завантаження субтитрів для %s (%dс).", video.video_id, timeout_sec)
         return [], "unknown"
@@ -306,7 +309,7 @@ def analyze_audio_peaks_lightweight(
 
     cmd = [
         "yt-dlp",
-        "--no-warnings",
+        *yt_dlp_common_args(config),
         "-f",
         "worstaudio[abr<=64]/worstaudio",
         "-o",
