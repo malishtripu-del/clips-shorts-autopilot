@@ -197,3 +197,22 @@ class NtfyNotifier:
             tags=tags,
             click_url=first_shorts_url,
         )
+
+
+if __name__ == "__main__":
+    notifier = NtfyNotifier()
+    server = os.getenv("GITHUB_SERVER_URL", "https://github.com")
+    repo = os.getenv("GITHUB_REPOSITORY", "")
+    run_id = os.getenv("GITHUB_RUN_ID", "")
+    run_num = os.getenv("GITHUB_RUN_NUMBER", "?")
+    run_url = f"{server}/{repo}/actions/runs/{run_id}" if (repo and run_id) else None
+    notifier.send(
+        title="⚠️ Збій GitHub Actions: Clips Autopilot",
+        message=(
+            f"Запуск #{run_num} завершився з помилкою.\n"
+            f"Переглянути логи: {run_url or 'GitHub Actions'}"
+        ),
+        priority=4,
+        tags=["warning", "octagonal_sign"],
+        click_url=run_url,
+    )

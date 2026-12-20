@@ -2,7 +2,7 @@ name: YouTube Shorts Clips Autopilot
 
 on:
   schedule:
-    # Запуск кожні 4 години (15 хв після години, щоб уникати пікового навантаження GitHub)
+    # Запуск кожні 4 години (15 хв після години)
     - cron: "15 */4 * * *"
   workflow_dispatch:
     inputs:
@@ -29,7 +29,7 @@ concurrency:
 jobs:
   clip-and-publish:
     name: Сканування, монтаж 9:16 та публікація Shorts
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     timeout-minutes: 35
 
     env:
@@ -42,6 +42,8 @@ jobs:
       MAX_VIDEOS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_videos || '1' }}
       CHANNEL_FILTER: ${{ github.event_name == 'workflow_dispatch' && inputs.channel_filter || '' }}
       PYTHONUNBUFFERED: "1"
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
 
     steps:
       - name: Отримати код репозиторію
@@ -49,26 +51,37 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Налаштувати Python 3.12
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: "pip"
-          cache-dependency-path: requirements.txt
+      - name: Налаштувати PATH для FFmpeg і Python (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          if (Test-Path "C:\fmpeg") {
+            "C:\fmpeg" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+          $pyDir = "C:\Users\igosh\AppData\Local\Programs\Python\Python312"
+          if (Test-Path $pyDir) {
+            $pyDir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            "$pyDir\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
 
-      - name: Встановити FFmpeg та системні шрифти
+      - name: Встановити FFmpeg та шрифти (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
 
-      - name: Встановити Python-залежності та свіжий yt-dlp
+      - name: Перевірити залежності та оновити yt-dlp
+        shell: powershell
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install --upgrade yt-dlp
+          python --version
+          (ffmpeg -version)[0]
+          python -m pip install -q -r requirements.txt
+          python -m pip install -q --upgrade yt-dlp
 
       - name: Запустити конвеєр Clips Autopilot
         id: run_pipeline
+        shell: powershell
         run: |
           python -m src.main
 
@@ -83,11 +96,13 @@ jobs:
 
       - name: Зафіксувати оновлений processed_ids.json
         if: success() && env.DRY_RUN != 'true'
+        shell: powershell
         run: |
-          if git diff --quiet processed_ids.json; then
-            echo "Змін у processed_ids.json немає."
+          git diff --quiet processed_ids.json
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output "Змін у processed_ids.json немає."
             exit 0
-          fi
+          }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin "${{ github.ref_name }}"
@@ -97,28 +112,6 @@ jobs:
 
       - name: Аварійне сповіщення у ntfy.sh при збої workflow
         if: failure() && env.NTFY_TOPIC != ''
+        shell: powershell
         run: |
-          python - <<'PY'
-          import os
-          import requests
-
-          topic = os.environ["NTFY_TOPIC"].strip()
-          server = os.environ["GITHUB_SERVER_URL"]
-          repo = os.environ["GITHUB_REPOSITORY"]
-          run_id = os.environ["GITHUB_RUN_ID"]
-          run_num = os.environ["GITHUB_RUN_NUMBER"]
-          run_url = f"{server}/{repo}/actions/runs/{run_id}"
-
-          requests.post(
-              "https://ntfy.sh",
-              json={
-                  "topic": topic,
-                  "title": "⚠️ Збій GitHub Actions: Clips Autopilot",
-                  "message": f"Запуск #{run_num} завершився з помилкою.\nПереглянути логи: {run_url}",
-                  "priority": 4,
-                  "tags": ["warning", "octagonal_sign"],
-                  "click": run_url,
-              },
-              timeout=15,
-          )
-          PY
+          python -m src.notifier
