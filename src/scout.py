@@ -236,11 +236,18 @@ def scout_fresh_videos(
         logger.info("🔍 Сканування каналу: %s (%s)", channel.name, channel.handle or channel.url)
         raw_map: dict[str, VideoCandidate] = {}
 
+        rss_loaded = False
         if channel.channel_id:
-            for item in _fetch_channel_rss(channel):
-                raw_map[item.video_id] = item
+            rss_items = _fetch_channel_rss(channel)
+            if rss_items:
+                rss_loaded = True
+                for item in rss_items:
+                    raw_map[item.video_id] = item
 
         for tab in channel.content_types:
+            # Якщо RSS уже завантажив свіжі відео — не дублюємо повільний --flat-playlist для вкладки videos
+            if rss_loaded and tab == "videos":
+                continue
             for item in _fetch_channel_tab_yt_dlp(channel, tab, scan_limit, scout_timeout, config):
                 raw_map.setdefault(item.video_id, item)
 
@@ -266,7 +273,7 @@ def scout_fresh_videos(
 
             # Якщо не вистачає дати або тривалості (типово для RSS / --flat-playlist) — робимо точковий запит
             if cand.duration_sec is None or cand.published_at is None:
-                if enriched_count < 5:
+                if enriched_count < 2:
                     enriched_count += 1
                     enriched, reason = _enrich_candidate_metadata(cand, scout_timeout, config)
                     if enriched is not None:

@@ -617,14 +617,15 @@ def find_viral_clips(
     pipeline_cfg = config.get("pipeline", {})
     retries_cfg = config.get("retries", {})
 
-    primary_model = str(gemini_cfg.get("model", "gemini-4-hydrogen"))
-    fallback_model = str(gemini_cfg.get("fallback_model", "gemini-3.5-flash-lite"))
+    primary_model = str(gemini_cfg.get("model", "gemini-3.5-flash-lite"))
+    fallback_model = str(gemini_cfg.get("fallback_model", "gemini-4-hydrogen"))
     max_chars = int(gemini_cfg.get("max_transcript_chars", 180000))
     temperature = float(gemini_cfg.get("temperature", 0.4))
+    timeout_sec = int(gemini_cfg.get("timeout_sec", 60))
     max_clips = int(pipeline_cfg.get("max_clips_per_video", 2))
     min_dur = int(pipeline_cfg.get("min_clip_duration_sec", 20))
     max_dur = int(pipeline_cfg.get("max_clip_duration_sec", 50))
-    max_attempts = int(retries_cfg.get("max_attempts", 3))
+    max_attempts = min(2, int(retries_cfg.get("max_attempts", 2)))
     base_delay = int(retries_cfg.get("base_delay_sec", 5))
 
     transcript_text = compact_transcript_for_llm(cues, max_chars=max_chars)
@@ -668,7 +669,7 @@ def find_viral_clips(
         f"TIMESTAMPED TRANSCRIPT:\n{transcript_text}"
     )
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"timeout": timeout_sec * 1000})
     models_to_try = [primary_model]
     if fallback_model and fallback_model != primary_model:
         models_to_try.append(fallback_model)
@@ -707,13 +708,23 @@ def find_viral_clips(
                     len(clips),
                     output_lang,
                 )
+                for idx_c, c in enumerate(clips, start=1):
+                    logger.info(
+                        "   Кліп #%d: %s–%s | Хук: «%s» | Заголовок: %s",
+                        idx_c,
+                        format_mmss(c.start),
+                        format_mmss(c.end),
+                        c.hook_text,
+                        c.title,
+                    )
                 return clips
             except Exception as exc:  # noqa: BLE001
                 last_error = exc
                 err_str = str(exc)
+                # На 503/429 швидко перемикаємося на резервну модель після 1 короткої паузи
                 transient = any(code in err_str for code in ("429", "500", "502", "503", "504", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "Timeout"))
                 if transient and attempt < max_attempts:
-                    delay = min(60, base_delay * (2 ** (attempt - 1)))
+                    delay = min(15, base_delay * attempt)
                     logger.warning(
                         "Тимчасова помилка Gemini (%s). Повтор через %dс...",
                         err_str[:160],

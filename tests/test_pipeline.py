@@ -58,7 +58,7 @@ class ClipsAutopilotTests(unittest.TestCase):
         self.assertIn("Kai Cenat", names)
         self.assertIn("Evelone", names)
         self.assertTrue(self.config["affiliate"]["enabled"])
-        self.assertEqual(self.config["gemini"]["model"], "gemini-4-hydrogen")
+        self.assertEqual(self.config["gemini"]["model"], "gemini-3.5-flash-lite")
 
     def test_language_policy_en_us_for_us_creators(self) -> None:
         speed_vid = VideoCandidate(

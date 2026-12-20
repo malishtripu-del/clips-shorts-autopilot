@@ -179,38 +179,50 @@ def download_video_segment(
     out_template = str(dest_dir / f"raw_{video.video_id}_clip{clip_index}.%(ext)s")
     section = f"*{start_sec:.2f}-{end_sec:.2f}"
 
-    cmd = [
-        "yt-dlp",
-        *yt_dlp_common_args(config),
-        "--download-sections",
-        section,
-        "--force-keyframes-at-cuts",
-        "-f",
+    format_candidates = [
         "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
-        "--merge-output-format",
-        "mp4",
-        "-o",
-        out_template,
-        video.url,
+        "best[height<=720][ext=mp4]/best[height<=720]/best",
     ]
-    logger.info(
-        "✂️ Завантаження лише фрагмента %s (%.1fс–%.1fс)...",
-        video.video_id,
-        start_sec,
-        end_sec,
-    )
-    proc = subprocess.run(
-        cmd,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=timeout_sec,
-        check=False,
-    )
-    if proc.returncode != 0:
+    last_stderr = ""
+    for fmt_idx, fmt in enumerate(format_candidates, start=1):
+        cmd = [
+            "yt-dlp",
+            *yt_dlp_common_args(config),
+            "--download-sections",
+            section,
+            "--force-keyframes-at-cuts",
+            "-f",
+            fmt,
+            "--merge-output-format",
+            "mp4",
+            "-o",
+            out_template,
+            video.url,
+        ]
+        logger.info(
+            "✂️ Завантаження лише фрагмента %s (%.1fс–%.1fс, профіль %d/%d)...",
+            video.video_id,
+            start_sec,
+            end_sec,
+            fmt_idx,
+            len(format_candidates),
+        )
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout_sec,
+            check=False,
+        )
+        if proc.returncode == 0:
+            break
+        last_stderr = proc.stderr[-300:]
+        logger.warning("Повтор завантаження фрагмента іншим форматом: %s", last_stderr.splitlines()[-1] if last_stderr else "error")
+    else:
         raise RuntimeError(
-            f"yt-dlp не зміг завантажити фрагмент {section}: {proc.stderr[-300:]}"
+            f"yt-dlp не зміг завантажити фрагмент {section}: {last_stderr}"
         )
 
     candidates = sorted(dest_dir.glob(f"raw_{video.video_id}_clip{clip_index}.*"))

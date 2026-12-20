@@ -14,11 +14,11 @@
     "output_dir": "output/rendered"
   },
   "gemini": {
-    "model": "gemini-4-hydrogen",
-    "fallback_model": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "fallback_model": "gemini-4-hydrogen",
     "max_transcript_chars": 180000,
     "temperature": 0.4,
-    "timeout_sec": 120
+    "timeout_sec": 60
   },
   "audio_peak_analysis": {
     "enabled": true,
@@ -84,7 +84,7 @@
     "ffmpeg_render_sec": 240
   },
   "yt_dlp": {
-    "player_clients": "tv,android_vr,web_safari,web",
+    "player_clients": "",
     "extra_args": []
   }
 }
