@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Secrets & local env
+.env
+client_secret*.json
+token.json
+
+# Pipeline artifacts & media
+output/
+tmp/
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.vtt
+*.srt
+*.ass
+*.json3
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

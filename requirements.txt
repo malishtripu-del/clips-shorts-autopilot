@@ -1,0 +1,8 @@
+google-genai>=3.8.0
+google-api-python-client>=2.160.0
+google-auth>=2.38.0
+google-auth-oauthlib>=1.2.1
+pydantic>=2.10.0
+requests>=2.32.0
+yt-dlp>=2026.1.0
+python-dotenv>=1.0.1

@@ -1,0 +1,82 @@
+{
+  "description": "Список YouTube-каналів для моніторингу звичайних відео та записів стрімів (VOD). Додавайте нові канали за handle (@Channel), URL або channel_id.",
+  "channels": [
+    {
+      "name": "IShowSpeed",
+      "handle": "@IShowSpeed",
+      "url": "https://www.youtube.com/@IShowSpeed",
+      "channel_id": "",
+      "language": "en",
+      "target_region": "US",
+      "content_types": ["videos", "streams"],
+      "enabled": true,
+      "notes": "Високоенергійні реакції, IRL-стріми, смішні моменти"
+    },
+    {
+      "name": "MrBeast",
+      "handle": "@MrBeast",
+      "url": "https://www.youtube.com/@MrBeast",
+      "channel_id": "",
+      "language": "en",
+      "target_region": "US",
+      "content_types": ["videos"],
+      "enabled": true,
+      "notes": "Масштабні челенджі, емоційні кульмінації, великі виграші"
+    },
+    {
+      "name": "Kai Cenat",
+      "handle": "@KaiCenatLive",
+      "url": "https://www.youtube.com/@KaiCenatLive",
+      "channel_id": "",
+      "language": "en",
+      "target_region": "US",
+      "content_types": ["videos", "streams"],
+      "enabled": true,
+      "notes": "Нарізки зі стрімів, колаби з зірками, хаотичні моменти"
+    },
+    {
+      "name": "Evelone",
+      "handle": "@Evelone192",
+      "url": "https://www.youtube.com/@Evelone192",
+      "channel_id": "",
+      "language": "auto",
+      "target_region": "EU",
+      "content_types": ["videos", "streams"],
+      "enabled": true,
+      "notes": "Стріми, шоу-формати, ігрові та розмовні хайлайти"
+    },
+    {
+      "name": "Vamos (шаблон)",
+      "handle": "@Vamos",
+      "url": "https://www.youtube.com/@Vamos",
+      "channel_id": "",
+      "language": "auto",
+      "target_region": "EU",
+      "content_types": ["videos", "streams"],
+      "enabled": false,
+      "notes": "Вкажіть точний @handle або URL каналу та змініть enabled на true"
+    },
+    {
+      "name": "Gamos (шаблон)",
+      "handle": "@Gamos",
+      "url": "https://www.youtube.com/@Gamos",
+      "channel_id": "",
+      "language": "auto",
+      "target_region": "EU",
+      "content_types": ["videos", "streams"],
+      "enabled": false,
+      "notes": "Вкажіть точний @handle або URL каналу та змініть enabled на true"
+    },
+    {
+      "name": "Reznik (шаблон)",
+      "handle": "@Reznik",
+      "url": "https://www.youtube.com/@Reznik",
+      "channel_id": "",
+      "language": "auto",
+      "target_region": "EU",
+      "content_types": ["videos", "streams"],
+      "enabled": false,
+      "notes": "Вкажіть точний @handle або URL каналу та змініть enabled на true"
+    }
+  ]
+}

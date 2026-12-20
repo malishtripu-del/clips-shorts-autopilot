@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viral Clips Hub — Gear, AI Tools &amp; Creator Deals</title>
+  <meta name="description" content="Curated streaming gear, gaming peripherals, AI editing tools, and creator deals featured on our Shorts channel." />
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --bg-card-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(139, 92, 246, 0.65);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #8b5cf6;
+      --accent-2: #06b6d4;
+      --badge-bg: rgba(139, 92, 246, 0.18);
+      --badge-text: #c4b5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 36px 16px 56px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 800;
+      box-shadow: 0 0 32px rgba(139, 92, 246, 0.35);
+    }
+
+    .profile h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .profile p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--badge-bg);
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 22px 0 10px 4px;
+      font-weight: 700;
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .link-card.featured {
+      border-color: rgba(139, 92, 246, 0.45);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(6, 182, 212, 0.08));
+    }
+
+    .link-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .link-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .link-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 2px;
+    }
+
+    .link-arrow {
+      color: var(--muted);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+      color: var(--text);
+    }
+
+    .disclosure {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .disclosure p + p {
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="profile">
+      <div class="avatar" id="brand-avatar">⚡</div>
+      <h1 id="brand-name">Viral Clips &amp; Creator Gear</h1>
+      <p id="brand-bio">Top streamer peripherals, AI tools for video creators, and fast gaming VPN deals — curated from our Shorts.</p>
+    </header>
+
+    <nav class="filters" id="category-filters" aria-label="Filter links by category"></nav>
+
+    <section id="links-root" aria-live="polite"></section>
+
+    <footer class="disclosure">
+      <p><strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. If you purchase through them, we may earn a small commission at no extra cost to you.</p>
+      <p>&copy; <span id="year"></span> Viral Clips Hub</p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // ЛЕГКЕ РЕДАГУВАННЯ: впишіть сюди назву вашого каналу та партнерські посилання
+    // =========================================================================
+    const HUB_CONFIG = {
+      avatarText: "⚡",
+      brandName: "Viral Clips & Creator Gear",
+      brandBio: "Top streamer peripherals, AI tools for video creators, and fast gaming VPN deals — curated from our Shorts.",
+      utmSource: "youtube_shorts_bio"
+    };
+
+    const AFFILIATE_LINKS = [
+      {
+        category: "AI Tools",
+        icon: "🤖",
+        title: "AI Video & Clipping Suite",
+        description: "Auto-captions, voiceovers & viral short editing in minutes.",
+        badge: "Top Pick",
+        featured: true,
+        url: "https://example.com/your-ai-tool-affiliate-link"
+      },
+      {
+        category: "Gaming Gear",
+        icon: "🎙️",
+        title: "Pro Streamer Microphone (Shure / HyperX)",
+        description: "Crisp studio vocals used by top YouTube & Twitch creators.",
+        badge: "Best Seller",
+        featured: false,
+        url: "https://example.com/your-microphone-affiliate-link"
+      },
+      {
+        category: "Gaming Gear",
+        icon: "🎧",
+        title: "Ultra-Light Wireless Gaming Headset & Mouse",
+        description: "Zero-latency setup built for long stream marathons.",
+        badge: "Deal",
+        featured: false,
+        url: "https://example.com/your-gaming-gear-affiliate-link"
+      },
+      {
+        category: "VPN & Privacy",
+        icon: "🛡️",
+        title: "Fast Gaming & Streaming VPN (Up to 70% Off)",
+        description: "Protect your IP on stream and unlock global content libraries.",
+        badge: "Save 70%",
+        featured: false,
+        url: "https://example.com/your-vpn-affiliate-link"
+      },
+      {
+        category: "Creator Setup",
+        icon: "💡",
+        title: "RGB Key Light & Desk Lighting Kit",
+        description: "Instant studio look for facecam and short-form video.",
+        badge: "",
+        featured: false,
+        url: "https://example.com/your-lighting-affiliate-link"
+      }
+    ];
+
+    function withUtm(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl);
+        if (!parsed.searchParams.has("utm_source") && HUB_CONFIG.utmSource) {
+          parsed.searchParams.set("utm_source", HUB_CONFIG.utmSource);
+        }
+        return parsed.toString();
+      } catch {
+        return rawUrl;
+      }
+    }
+
+    function renderHub(activeCategory = "All") {
+      document.getElementById("brand-avatar").textContent = HUB_CONFIG.avatarText;
+      document.getElementById("brand-name").textContent = HUB_CONFIG.brandName;
+      document.getElementById("brand-bio").textContent = HUB_CONFIG.brandBio;
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const categories = ["All", ...new Set(AFFILIATE_LINKS.map((item) => item.category))];
+      const filtersEl = document.getElementById("category-filters");
+      filtersEl.innerHTML = "";
+
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn${cat === activeCategory ? " active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => renderHub(cat));
+        filtersEl.appendChild(btn);
+      });
+
+      const root = document.getElementById("links-root");
+      root.innerHTML = "";
+
+      const filtered = activeCategory === "All"
+        ? AFFILIATE_LINKS
+        : AFFILIATE_LINKS.filter((item) => item.category === activeCategory);
+
+      const grouped = filtered.reduce((acc, item) => {
+        if (!acc[item.category]) acc[item.category] = [];
+        acc[item.category].push(item);
+        return acc;
+      }, {});
+
+      Object.entries(grouped).forEach(([category, items]) => {
+        const heading = document.createElement("h2");
+        heading.className = "section-title";
+        heading.textContent = category;
+        root.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "links-list";
+
+        items.forEach((item) => {
+          const card = document.createElement("a");
+          card.className = `link-card${item.featured ? " featured" : ""}`;
+          card.href = withUtm(item.url);
+          card.target = "_blank";
+          card.rel = "noopener noreferrer sponsored";
+
+          card.innerHTML = `
+            <div class="link-icon" aria-hidden="true">${item.icon}</div>
+            <div class="link-body">
+              <div class="link-header">
+                <span class="link-title"></span>
+                ${item.badge ? `<span class="badge"></span>` : ""}
+              </div>
+              <div class="link-desc"></div>
+            </div>
+            <div class="link-arrow" aria-hidden="true">→</div>
+          `;
+          card.querySelector(".link-title").textContent = item.title;
+          card.querySelector(".link-desc").textContent = item.description;
+          if (item.badge) {
+            card.querySelector(".badge").textContent = item.badge;
+          }
+          list.appendChild(card);
+        });
+
+        root.appendChild(list);
+      });
+    }
+
+    renderHub();
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "pipeline": {
+    "max_videos_per_run": 1,
+    "max_clips_per_video": 2,
+    "min_clip_duration_sec": 20,
+    "max_clip_duration_sec": 50,
+    "clip_padding_sec": 0.5,
+    "max_age_days": 7,
+    "min_source_duration_sec": 90,
+    "max_source_duration_sec": 28800,
+    "scan_items_per_tab": 8,
+    "save_processed_on_dry_run": false,
+    "work_dir": "output/tmp",
+    "output_dir": "output/rendered"
+  },
+  "gemini": {
+    "model": "gemini-4-hydrogen",
+    "fallback_model": "gemini-3.5-flash-lite",
+    "max_transcript_chars": 180000,
+    "temperature": 0.4,
+    "timeout_sec": 120
+  },
+  "audio_peak_analysis": {
+    "enabled": true,
+    "max_source_duration_sec": 2400,
+    "top_peaks_count": 12,
+    "window_sec": 4
+  },
+  "language_policy": {
+    "default_en_locale": "en-US",
+    "ui_and_reports_locale": "uk-UA",
+    "force_english_for_us_targets": true
+  },
+  "editor": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "layout_mode": "blur_bg",
+    "blur_sigma": 28,
+    "dynamic_zoom_enabled": true,
+    "dynamic_zoom_strength": 0.06,
+    "color_enhance": true,
+    "normalize_audio": true,
+    "video_crf": 22,
+    "video_preset": "fast",
+    "audio_bitrate": "192k",
+    "font_name": "DejaVu Sans",
+    "caption_max_words": 4,
+    "hook_font_size": 58,
+    "caption_font_size": 64,
+    "split_top_crop": "center",
+    "split_bottom_crop": "bottom_right"
+  },
+  "affiliate": {
+    "enabled": true,
+    "cta_text": "Gear & AI tools from this clip — link in bio",
+    "cta_duration_sec": 5,
+    "bio_url": "https://YOUR_GITHUB_USERNAME.github.io/clips-shorts-autopilot/",
+    "description_footer": "\n\n---\nCreator gear, gaming setup & AI tools we recommend:\nLink in channel bio: {bio_url}\n\nNote: Some links in our bio may be affiliate links that support the channel at no extra cost to you."
+  },
+  "youtube": {
+    "category_id": "24",
+    "privacy_status": "public",
+    "made_for_kids": false,
+    "default_tags": [
+      "Shorts",
+      "YouTubeShorts",
+      "FunnyMoments",
+      "ViralClips",
+      "StreamHighlights"
+    ]
+  },
+  "retries": {
+    "max_attempts": 3,
+    "base_delay_sec": 5,
+    "max_delay_sec": 60,
+    "transient_http_codes": [429, 500, 502, 503, 504]
+  },
+  "timeouts": {
+    "scout_cmd_sec": 45,
+    "subtitles_cmd_sec": 90,
+    "audio_cmd_sec": 120,
+    "download_clip_sec": 180,
+    "ffmpeg_render_sec": 240
+  }
+}
