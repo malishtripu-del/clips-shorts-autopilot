@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T05:57:05.012105+00:00",
+  "updated_at": "2026-12-22T13:26:38.782148+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -68,6 +68,36 @@
           "status": "uploaded",
           "youtube_video_id": "6akRMFGWq2U",
           "shorts_url": "https://youtube.com/shorts/6akRMFGWq2U"
+        }
+      ]
+    },
+    "ol9DSmr-ipU": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in Japan 🇯🇵 MORIOKA (English Subtitles)",
+      "url": "https://www.youtube.com/watch?v=ol9DSmr-ipU",
+      "content_type": "stream_vod",
+      "processed_at": "2026-12-22T13:26:38.782148+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 17112.0,
+          "end": 17160.0,
+          "hook_text": "Epic match in Japan!",
+          "title": "Speed Plays Soccer with Japanese Students #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        },
+        {
+          "clip_index": 2,
+          "start": 5716.0,
+          "end": 5766.0,
+          "hook_text": "He chose the worst snack...",
+          "title": "IShowSpeed Buys Weird Snacks in Japan #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "b7ewMvSb4Xc",
+          "shorts_url": "https://youtube.com/shorts/b7ewMvSb4Xc"
         }
       ]
     }
