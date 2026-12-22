@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T17:11:17.148448+00:00",
+  "updated_at": "2026-12-22T05:57:05.012105+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -38,6 +38,36 @@
           "status": "uploaded",
           "youtube_video_id": "ERPi103UBKw",
           "shorts_url": "https://youtube.com/shorts/ERPi103UBKw"
+        }
+      ]
+    },
+    "6sbmpUWHyao": {
+      "channel": "Kai Cenat",
+      "title": "We Tried The Drive-Thru Speedrun Challenge!",
+      "url": "https://www.youtube.com/watch?v=6sbmpUWHyao",
+      "content_type": "video",
+      "processed_at": "2026-12-22T05:57:05.011101+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 3320.0,
+          "end": 3360.0,
+          "hook_text": "Wait, did they actually get arrested?!",
+          "title": "Things Go Completely Wrong During the Drive-Thru Challenge #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        },
+        {
+          "clip_index": 2,
+          "start": 2240.0,
+          "end": 2280.0,
+          "hook_text": "Worst fast food ever?!",
+          "title": "Kai Cenat Reacts to the Worst Fast Food Order Ever #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "6akRMFGWq2U",
+          "shorts_url": "https://youtube.com/shorts/6akRMFGWq2U"
         }
       ]
     }
