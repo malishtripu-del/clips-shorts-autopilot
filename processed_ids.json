@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T13:26:38.782148+00:00",
+  "updated_at": "2026-12-22T17:15:58.235733+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -98,6 +98,54 @@
           "status": "uploaded",
           "youtube_video_id": "b7ewMvSb4Xc",
           "shorts_url": "https://youtube.com/shorts/b7ewMvSb4Xc"
+        }
+      ]
+    },
+    "VnK2QEnDGjw": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in Singapore 🇸🇬",
+      "url": "https://www.youtube.com/watch?v=VnK2QEnDGjw",
+      "content_type": "video",
+      "processed_at": "2026-12-22T17:11:20.968450+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
+    },
+    "CZJQfl49SfM": {
+      "channel": "Kai Cenat",
+      "title": "🎁BUYING MY VIEWERS GIFTS🎁",
+      "url": "https://www.youtube.com/watch?v=CZJQfl49SfM",
+      "content_type": "video",
+      "processed_at": "2026-12-22T17:11:26.787947+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
+    },
+    "LZEDt3dFEs8": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in Hong Kong 🇭🇰 (English Subtitles)",
+      "url": "https://www.youtube.com/watch?v=LZEDt3dFEs8",
+      "content_type": "stream_vod",
+      "processed_at": "2026-12-22T17:15:58.235733+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 1381.0,
+          "end": 1421.0,
+          "hook_text": "Did he actually win this?!",
+          "title": "Speed goes wild after winning the challenge! #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "tNKFb0F47KY",
+          "shorts_url": "https://youtube.com/shorts/tNKFb0F47KY"
+        },
+        {
+          "clip_index": 2,
+          "start": 622.0,
+          "end": 662.0,
+          "hook_text": "Massive crowd blocks Speed!",
+          "title": "IShowSpeed gets swarmed in Hong Kong streets! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
         }
       ]
     }
