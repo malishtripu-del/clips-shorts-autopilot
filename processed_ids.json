@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T17:15:58.235733+00:00",
+  "updated_at": "2026-12-23T05:48:13.108420+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -146,6 +146,36 @@
           "status": "failed",
           "youtube_video_id": null,
           "shorts_url": null
+        }
+      ]
+    },
+    "xTBW50s9SxM": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in China 🇨🇳 CHONGQING CYBER CITY (English Subtitles)",
+      "url": "https://www.youtube.com/watch?v=xTBW50s9SxM",
+      "content_type": "stream_vod",
+      "processed_at": "2026-12-23T05:48:13.108420+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 21500.0,
+          "end": 21546.0,
+          "hook_text": "The lights turn off right on time!",
+          "title": "IShowSpeed counts down as the entire city goes dark! #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "8zSQRn-7Gys",
+          "shorts_url": "https://youtube.com/shorts/8zSQRn-7Gys"
+        },
+        {
+          "clip_index": 2,
+          "start": 5732.0,
+          "end": 5775.0,
+          "hook_text": "He got handed a watermelon?!",
+          "title": "IShowSpeed gets handed a whole watermelon in China! #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "F3caAPWdhK0",
+          "shorts_url": "https://youtube.com/shorts/F3caAPWdhK0"
         }
       ]
     }
