@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T09:10:38.151372+00:00",
+  "updated_at": "2026-12-23T13:19:23.791561+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -215,6 +215,45 @@
           "status": "uploaded",
           "youtube_video_id": "ULHhXTeIgUk",
           "shorts_url": "https://youtube.com/shorts/ULHhXTeIgUk"
+        }
+      ]
+    },
+    "A9_aOWaeCt8": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in Asia",
+      "url": "https://www.youtube.com/watch?v=A9_aOWaeCt8",
+      "content_type": "video",
+      "processed_at": "2026-12-23T13:11:54.002988+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
+    },
+    "kkvqF3dDdao": {
+      "channel": "Kai Cenat",
+      "title": "EXTREME DOUG DOUG CHALLENGE",
+      "url": "https://www.youtube.com/watch?v=kkvqF3dDdao",
+      "content_type": "stream_vod",
+      "processed_at": "2026-12-23T13:19:23.791561+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 13538.0,
+          "end": 13575.0,
+          "hook_text": "Wait, did they actually get arrested?!",
+          "title": "Police Pull Over AMP Members During Extreme Stream Challenge #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "NYi6uAyMan0",
+          "shorts_url": "https://youtube.com/shorts/NYi6uAyMan0"
+        },
+        {
+          "clip_index": 2,
+          "start": 10129.0,
+          "end": 10165.0,
+          "hook_text": "Kai tries the cursed slider...",
+          "title": "Kai Cenat Reacts To The Grossest Fast Food Burger Ever #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "G6MROvsmpyc",
+          "shorts_url": "https://youtube.com/shorts/G6MROvsmpyc"
         }
       ]
     }
