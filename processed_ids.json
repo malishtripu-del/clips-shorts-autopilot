@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T06:20:38.935678+00:00",
+  "updated_at": "2026-12-24T10:41:38.772146+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -323,6 +323,45 @@
           "status": "failed",
           "youtube_video_id": null,
           "shorts_url": null
+        }
+      ]
+    },
+    "hy6Yheo5oyQ": {
+      "channel": "Kai Cenat",
+      "title": "🎅AMP SECRET SANTA🎅",
+      "url": "https://www.youtube.com/watch?v=hy6Yheo5oyQ",
+      "content_type": "video",
+      "processed_at": "2026-12-24T10:32:02.900893+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
+    },
+    "1BMFW6LIvpY": {
+      "channel": "Kai Cenat",
+      "title": "AMP 3v3 COOK OFF",
+      "url": "https://www.youtube.com/watch?v=1BMFW6LIvpY",
+      "content_type": "stream_vod",
+      "processed_at": "2026-12-24T10:41:38.772146+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 13348.0,
+          "end": 13395.0,
+          "hook_text": "They hated the food!",
+          "title": "Judges React To Kai Cenat's Terrible Cooking #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "VkaBOZUi90Y",
+          "shorts_url": "https://youtube.com/shorts/VkaBOZUi90Y"
+        },
+        {
+          "clip_index": 2,
+          "start": 8278.0,
+          "end": 8320.0,
+          "hook_text": "Using ChatGPT to cook?!",
+          "title": "Kai Cenat Uses ChatGPT To Cook Christmas Dinner #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "9Ba5TFNTHGM",
+          "shorts_url": "https://youtube.com/shorts/9Ba5TFNTHGM"
         }
       ]
     }
