@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T13:19:23.791561+00:00",
+  "updated_at": "2026-12-24T06:20:38.935678+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -254,6 +254,75 @@
           "status": "uploaded",
           "youtube_video_id": "G6MROvsmpyc",
           "shorts_url": "https://youtube.com/shorts/G6MROvsmpyc"
+        }
+      ]
+    },
+    "OZahxEpKnqE": {
+      "channel": "IShowSpeed",
+      "title": "I JOINED BTS!",
+      "url": "https://www.youtube.com/watch?v=OZahxEpKnqE",
+      "content_type": "video",
+      "processed_at": "2026-12-24T06:10:23.080700+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
+    },
+    "QhNNWsGW_Qs": {
+      "channel": "Kai Cenat",
+      "title": "We Threw The Biggest Christmas Party!",
+      "url": "https://www.youtube.com/watch?v=QhNNWsGW_Qs",
+      "content_type": "video",
+      "processed_at": "2026-12-24T06:14:07.762890+00:00",
+      "status": "failed",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 2420.0,
+          "end": 2465.0,
+          "hook_text": "He actually shot him?!",
+          "title": "Kai Cenat Christmas Party Gets Way Out Of Hand! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        },
+        {
+          "clip_index": 2,
+          "start": 2180.0,
+          "end": 2226.0,
+          "hook_text": "Taking over the dictator's room!",
+          "title": "Kai Cenat's Secret VIP Party in Davis's Room! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        }
+      ]
+    },
+    "_DSd-dvq81c": {
+      "channel": "Kai Cenat",
+      "title": "AMP CHRISTMAS COOK OFF",
+      "url": "https://www.youtube.com/watch?v=_DSd-dvq81c",
+      "content_type": "video",
+      "processed_at": "2026-12-24T06:20:38.930143+00:00",
+      "status": "failed",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 4484.0,
+          "end": 4530.0,
+          "hook_text": "Kai used super glue?!",
+          "title": "Kai Cenat's Gingerbread House Disaster! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        },
+        {
+          "clip_index": 2,
+          "start": 4840.0,
+          "end": 4880.0,
+          "hook_text": "They actually won?!",
+          "title": "The Most Rigged Cookoff Ever in AMP! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
         }
       ]
     }
