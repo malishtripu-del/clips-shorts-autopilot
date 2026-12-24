@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T10:41:38.772146+00:00",
+  "updated_at": "2026-12-24T13:18:52.148057+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -362,6 +362,36 @@
           "status": "uploaded",
           "youtube_video_id": "9Ba5TFNTHGM",
           "shorts_url": "https://youtube.com/shorts/9Ba5TFNTHGM"
+        }
+      ]
+    },
+    "blKCAkZcEHg": {
+      "channel": "Kai Cenat",
+      "title": "🎁BEAUTIFUL SATURDAY🎁",
+      "url": "https://www.youtube.com/watch?v=blKCAkZcEHg",
+      "content_type": "stream_vod",
+      "processed_at": "2026-12-24T13:18:52.148057+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 12431.0,
+          "end": 12461.0,
+          "hook_text": "He actually ordered that?!",
+          "title": "#Shorts Kai Cenat and AMP react to crazy Waffle House orders",
+          "status": "uploaded",
+          "youtube_video_id": "hc4lIwsc0-w",
+          "shorts_url": "https://youtube.com/shorts/hc4lIwsc0-w"
+        },
+        {
+          "clip_index": 2,
+          "start": 13835.0,
+          "end": 13875.0,
+          "hook_text": "Bro ruined the song...",
+          "title": "#Shorts AMP tries singing Christmas carols and instantly regrets it",
+          "status": "uploaded",
+          "youtube_video_id": "mPE2EkKAOEs",
+          "shorts_url": "https://youtube.com/shorts/mPE2EkKAOEs"
         }
       ]
     }
