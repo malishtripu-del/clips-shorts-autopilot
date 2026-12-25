@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T13:18:52.148057+00:00",
+  "updated_at": "2026-12-25T06:24:03.566037+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -392,6 +392,66 @@
           "status": "uploaded",
           "youtube_video_id": "mPE2EkKAOEs",
           "shorts_url": "https://youtube.com/shorts/mPE2EkKAOEs"
+        }
+      ]
+    },
+    "L9NqWS9zxW8": {
+      "channel": "Kai Cenat",
+      "title": "$100,000 AMP SECRET SANTA!",
+      "url": "https://www.youtube.com/watch?v=L9NqWS9zxW8",
+      "content_type": "video",
+      "processed_at": "2026-12-25T06:14:52.311596+00:00",
+      "status": "failed",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 4545.0,
+          "end": 4595.0,
+          "hook_text": "Wait for his reaction...",
+          "title": "AMP Secret Santa Ends With The Wildest Gift! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        },
+        {
+          "clip_index": 2,
+          "start": 4170.0,
+          "end": 4220.0,
+          "hook_text": "Agent gets a Rolex!",
+          "title": "Kai Cenat Surprises Agent 00 With A Rolex! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        }
+      ]
+    },
+    "8HacYIVWwh4": {
+      "channel": "Kai Cenat",
+      "title": "AMP GOES TO WAFFLE HOUSE",
+      "url": "https://www.youtube.com/watch?v=8HacYIVWwh4",
+      "content_type": "video",
+      "processed_at": "2026-12-25T06:24:03.566037+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 412.0,
+          "end": 455.0,
+          "hook_text": "HE REALLY ASKED CHAD THIS?!",
+          "title": "Kai Cenat Asks Chat The Wildest Questions at Waffle House! #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "Kh1Dny3UK8U",
+          "shorts_url": "https://youtube.com/shorts/Kh1Dny3UK8U"
+        },
+        {
+          "clip_index": 2,
+          "start": 218.0,
+          "end": 255.0,
+          "hook_text": "WAIT WHAT ARE THEY DOING?!",
+          "title": "AMP Sitting on Top of a Jeep at Waffle House! #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "8K3ivlMmh3o",
+          "shorts_url": "https://youtube.com/shorts/8K3ivlMmh3o"
         }
       ]
     }
