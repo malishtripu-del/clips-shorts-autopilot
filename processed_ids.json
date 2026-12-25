@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T06:24:03.566037+00:00",
+  "updated_at": "2026-12-25T09:13:43.680890+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -452,6 +452,36 @@
           "status": "uploaded",
           "youtube_video_id": "8K3ivlMmh3o",
           "shorts_url": "https://youtube.com/shorts/8K3ivlMmh3o"
+        }
+      ]
+    },
+    "xiie2GQruNk": {
+      "channel": "Kai Cenat",
+      "title": "AMP GOES TO THERAPY",
+      "url": "https://www.youtube.com/watch?v=xiie2GQruNk",
+      "content_type": "video",
+      "processed_at": "2026-12-25T09:13:43.677049+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 44.0,
+          "end": 85.0,
+          "hook_text": "Duke gets exposed instantly!",
+          "title": "AMP Group Therapy Gets Chaotic Immediately #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "sEVODdowH-Q",
+          "shorts_url": "https://youtube.com/shorts/sEVODdowH-Q"
+        },
+        {
+          "clip_index": 2,
+          "start": 5010.0,
+          "end": 5055.0,
+          "hook_text": "They called him the dirtiest member...",
+          "title": "AMP Ranks Each Other From Cleanest To Dirtiest! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
         }
       ]
     }
