@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T06:44:38.538102+00:00",
+  "updated_at": "2026-12-26T17:09:43.902892+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -514,6 +514,15 @@
           "shorts_url": null
         }
       ]
+    },
+    "QmMJgqAf_vk": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in Malaysia 🇲🇾",
+      "url": "https://www.youtube.com/watch?v=QmMJgqAf_vk",
+      "content_type": "video",
+      "processed_at": "2026-12-26T17:09:43.902892+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
     }
   }
 }
