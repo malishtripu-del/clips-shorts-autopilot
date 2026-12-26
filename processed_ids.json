@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T09:13:43.680890+00:00",
+  "updated_at": "2026-12-26T06:44:38.538102+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -479,6 +479,36 @@
           "end": 5055.0,
           "hook_text": "They called him the dirtiest member...",
           "title": "AMP Ranks Each Other From Cleanest To Dirtiest! #Shorts",
+          "status": "failed",
+          "youtube_video_id": null,
+          "shorts_url": null
+        }
+      ]
+    },
+    "qJb0UuHrHzk": {
+      "channel": "Kai Cenat",
+      "title": "Opening Christmas Presents From My Viewers!",
+      "url": "https://www.youtube.com/watch?v=qJb0UuHrHzk",
+      "content_type": "video",
+      "processed_at": "2026-12-26T06:44:38.538102+00:00",
+      "status": "uploaded",
+      "clips": [
+        {
+          "clip_index": 1,
+          "start": 2626.0,
+          "end": 2666.0,
+          "hook_text": "BEST GIFT EVER? 🤯",
+          "title": "Kai Cenat's Mind Blown By Insane Custom Spider-Man Suit! #Shorts",
+          "status": "uploaded",
+          "youtube_video_id": "Xel2WvUqKU0",
+          "shorts_url": "https://youtube.com/shorts/Xel2WvUqKU0"
+        },
+        {
+          "clip_index": 2,
+          "start": 105.0,
+          "end": 145.0,
+          "hook_text": "HE TOOK IT TOO FAR! 💀",
+          "title": "Kai Cenat's Viewer Sent Him A Self-Destructing Gift?! #Shorts",
           "status": "failed",
           "youtube_video_id": null,
           "shorts_url": null
