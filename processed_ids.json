@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T17:09:43.902892+00:00",
+  "updated_at": "2026-12-29T13:10:53.389371+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -521,6 +521,15 @@
       "url": "https://www.youtube.com/watch?v=QmMJgqAf_vk",
       "content_type": "video",
       "processed_at": "2026-12-26T17:09:43.902892+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
+    },
+    "QZqOLX2VQy4": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in Asia",
+      "url": "https://www.youtube.com/watch?v=QZqOLX2VQy4",
+      "content_type": "video",
+      "processed_at": "2026-12-29T13:10:53.389371+00:00",
       "status": "skipped_no_subs",
       "clips": []
     }
