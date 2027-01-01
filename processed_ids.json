@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T09:03:33.521723+00:00",
+  "updated_at": "2027-01-01T09:19:58.753744+00:00",
   "processed": {
     "HvfY1vjP0EQ": {
       "channel": "IShowSpeed",
@@ -539,6 +539,15 @@
       "url": "https://www.youtube.com/watch?v=tkRsGOQYIJ0",
       "content_type": "video",
       "processed_at": "2026-12-31T09:03:33.520716+00:00",
+      "status": "skipped_no_subs",
+      "clips": []
+    },
+    "HA-Zr7FuW1I": {
+      "channel": "IShowSpeed",
+      "title": "irl stream in Indonesia 🇮🇩",
+      "url": "https://www.youtube.com/watch?v=HA-Zr7FuW1I",
+      "content_type": "video",
+      "processed_at": "2027-01-01T09:19:58.752736+00:00",
       "status": "skipped_no_subs",
       "clips": []
     }
